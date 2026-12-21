@@ -1,0 +1,11 @@
+# SOLEVERSE — robots.txt
+# Halaman checkout, pesanan, dan akun bersifat pribadi, tidak perlu diindeks.
+# Baris "Sitemap:" ditambahkan otomatis saat build jika VITE_SITE_URL sudah diisi (lihat docs/SEO.md).
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /order-success/
+Disallow: /akun
+Disallow: /masuk
+Disallow: /daftar
+Disallow: /lupa-kata-sandi

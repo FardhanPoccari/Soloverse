@@ -1,0 +1,433 @@
+/* Tahap 4: brand showcase, filter, kartu produk, quick view, search.
+   Memakai warna dan font dari variables.css agar sejalan dengan hero. */
+
+.section__title + .section__lead {
+  margin-bottom: 0;
+}
+
+/* ---------- Brand showcase ---------- */
+
+.brandgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brandtile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.4rem;
+  width: 100%;
+  min-height: 13rem;
+  padding: 1.65rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--bg-card);
+  color: var(--text);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+@media (hover: hover) {
+  .brandtile:hover {
+    background: var(--bg-hover);
+    border-color: var(--accent-soft);
+    transform: translateY(-2px);
+  }
+}
+
+.brandtile.is-selected {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+}
+
+.brandtile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.brandtile__name {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.brandtile__models {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: auto;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.brandtile__status {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: color 0.25s ease;
+}
+
+.brandtile:hover .brandtile__status {
+  color: var(--accent-soft);
+}
+
+.brandtile.is-selected .brandtile__status {
+  color: var(--accent);
+}
+
+.brands__all {
+  margin-top: 1.5rem;
+}
+
+/* ---------- Katalog ---------- */
+
+.filters {
+  display: grid;
+  /* minmax(0, 1fr) mencegah baris chip melebarkan seluruh halaman di layar kecil. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 2.5rem 0 2rem;
+}
+
+.filters__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.filters__search {
+  flex: 1 1 16rem;
+  width: auto;
+  min-width: 0;
+}
+
+.filters__sort select {
+  height: 100%;
+  min-height: 3.3rem;
+  padding: 0 2.4rem 0 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg-card);
+  color: var(--text);
+  color-scheme: dark;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.filters__sort select:hover {
+  border-color: var(--border-strong);
+}
+
+.filters__reset {
+  min-height: 3.3rem;
+}
+
+.filters__reset:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.filters__row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.filters__label {
+  flex: 0 0 4.5rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.filters__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  min-height: 2.4rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.chip:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.filters__count {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem;
+}
+
+.grid-empty {
+  display: grid;
+  gap: 1.2rem;
+  justify-items: start;
+  padding: 3rem 0;
+  color: var(--text-secondary);
+}
+
+.grid-empty p {
+  margin: 0;
+}
+
+/* ---------- Kartu produk ---------- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--bg-card);
+  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .card:hover,
+  .card:focus-within {
+    background: var(--bg-hover);
+    border-color: rgba(143, 191, 74, 0.55);
+    transform: translateY(-3px);
+  }
+
+  .card:hover .pimg:not(.pimg--empty),
+  .card:focus-within .pimg:not(.pimg--empty) {
+    transform: scale(1.04);
+  }
+}
+
+.card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  /* Panel foto netral dan konsisten. Foto produk berlatar terang, jadi panelnya terang juga. */
+  background: #f1f1ef;
+}
+
+.pimg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Foto produk asli: contain supaya seluruh sepatu terlihat, multiply supaya latar putihnya menyatu dengan panel. */
+.pimg--photo {
+  box-sizing: border-box;
+  padding: 0.6rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.pimg--empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  /* 0.85: kontras teks placeholder di atas 4.5:1 (WCAG AA). */
+  color: rgba(165, 167, 165, 0.85);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.pimg--empty svg {
+  width: 58%;
+  height: auto;
+}
+
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.1rem 1.2rem 1.2rem;
+}
+
+.card__brand {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.card__name {
+  margin: 0.2rem 0 0;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.card__price {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.7rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.demo-tag {
+  padding: 0.14rem 0.55rem;
+  border: 1px solid rgba(143, 191, 74, 0.45);
+  border-radius: 999px;
+  background: rgba(143, 191, 74, 0.1);
+  color: var(--accent-soft);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* Info tambahan: muncul halus di atas gambar saat hover/fokus.
+   Di layar sentuh selalu terlihat. Tidak mengubah tinggi kartu. */
+.card__reveal {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.2rem 1.2rem 0.9rem;
+  background: linear-gradient(to top, rgba(16, 17, 18, 0.9), transparent);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+
+.card__reveal p {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.card__reveal p:first-child {
+  font-weight: 700;
+}
+
+.card:hover .card__reveal,
+.card:focus-within .card__reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .card__reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card__btn {
+  margin-top: 1rem;
+  min-height: 2.8rem;
+  width: 100%;
+}
+
+/* ---------- Search tambahan ---------- */
+
+.search__group {
+  margin: 0.6rem 0 0;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.search__all {
+  align-self: flex-start;
+}
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 860px) {
+  .brandgrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .brandgrid {
+    grid-template-columns: 1fr;
+  }
+
+  .brandtile {
+    min-height: 10.5rem;
+  }
+
+  .filters__row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  /* Chip bergeser ke samping agar tidak memakan banyak tinggi layar. */
+  .filters__row {
+    min-width: 0;
+  }
+
+  .filters__label {
+    flex: none;
+  }
+
+  .filters__chips {
+    flex-wrap: nowrap;
+    align-self: stretch;
+    min-width: 0;
+    max-width: none;
+    margin: 0 -1.25rem;
+    padding: 0 1.25rem 0.2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chip {
+    flex: 0 0 auto;
+  }
+
+  .filters__sort,
+  .filters__reset {
+    flex: 1 1 8rem;
+  }
+
+  .filters__sort select {
+    width: 100%;
+  }
+}

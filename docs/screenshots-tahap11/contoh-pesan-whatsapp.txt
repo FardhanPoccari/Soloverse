@@ -1,0 +1,46 @@
+Halo Admin SOLEVERSE!
+
+Saya ingin melakukan pemesanan sneaker.
+
+DETAIL PESANAN
+Toko: SOLEVERSE
+Kode Pesanan: SV-261210-0P95
+Tanggal Pesanan: 10 Des 2026, 09.12
+
+1. Nike Air Force 1 '07
+   Brand: Nike
+   Ukuran: EU 41
+   Jumlah: 2
+   Harga satuan: Rp1.549.000
+   Subtotal produk: Rp3.098.000
+
+2. Adidas Samba OG
+   Brand: Adidas
+   Ukuran: EU 40
+   Jumlah: 2
+   Harga satuan: Rp1.599.000
+   Subtotal produk: Rp3.198.000
+
+RINGKASAN:
+Total Barang: 4
+Subtotal Keseluruhan: Rp6.296.000
+(Harga di situs masih simulasi/DEMO, mohon dikonfirmasi admin.)
+Ongkos kirim: akan dikonfirmasi admin.
+
+DATA PEMESAN:
+Nama: Budi Santoso
+WhatsApp: 081234567890
+Email: budi@email.com
+
+ALAMAT PENGIRIMAN:
+Jl. Merdeka No. 10 RT 02/RW 03
+Kecamatan: Kebayoran Baru
+Kota/Kabupaten: Jakarta Selatan
+Provinsi: DKI Jakarta
+Kode Pos: 12130
+
+Catatan: Tolong bungkus rapi
+
+Mohon konfirmasi ketersediaan produk, harga akhir, dan ongkos kirim.
+
+Terima kasih.

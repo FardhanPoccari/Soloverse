@@ -1,0 +1,4 @@
+# Netlify: semua rute SPA (misalnya /product/nike-air-force-1-07) dilayani index.html.
+# File statis yang benar-benar ada (assets, gambar, model 3D, favicon) tetap dilayani apa adanya.
+# Vercel mengabaikan file ini dan memakai vercel.json.
+/*  /index.html  200

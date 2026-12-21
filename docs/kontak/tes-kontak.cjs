@@ -1,0 +1,25 @@
+const { chromium } = require('playwright')
+let fails=0; const ok=(c,m)=>{if(!c)fails++;console.log(c?'PASS':'FAIL',m)}
+;(async()=>{const br=await chromium.launch()
+for(const [n,vp,m] of [['d1440',{width:1440,height:900},false],['d1280',{width:1280,height:720},false],['t820',{width:820,height:1180},false],['m390',{width:390,height:844},true],['m375',{width:375,height:812},true]]){
+ const ctx=await br.newContext({viewport:vp,isMobile:m,hasTouch:m,permissions:['clipboard-read','clipboard-write']}); const p=await ctx.newPage(); const errs=[]
+ p.on('pageerror',e=>errs.push(e.message)); p.on('console',x=>{if(x.type()==='error'&&!/google|fonts|ERR_|Failed to load resource/.test(x.text()))errs.push(x.text())})
+ await p.goto('http://127.0.0.1:5178/tentang-kami',{waitUntil:'domcontentloaded'}); await p.waitForTimeout(2500)
+ const hrefs=await p.locator('.ccard a, .contact__maplink').evaluateAll(a=>a.map(x=>x.getAttribute('href')))
+ ok(hrefs.includes('mailto:grenadinesyahira10@gmail.com?subject=Pertanyaan%20SOLEVERSE'),`${n}: mailto benar`)
+ ok(hrefs.includes('tel:+62895809534700'),`${n}: tel benar`)
+ ok(hrefs.includes('https://wa.me/62895809534700'),`${n}: wa.me benar`)
+ ok(hrefs.some(h=>h.startsWith('https://www.google.com/maps/search/?api=1&query=')&&h.includes('La%20Sucipto')&&h.includes('D14')),`${n}: Google Maps benar`)
+ const ext=await p.locator('.ccard a[target=_blank], .contact__maplink').evaluateAll(a=>a.every(x=>/noopener/.test(x.rel)))
+ ok(ext,`${n}: tautan eksternal noopener`)
+ const src=await p.locator('.contact__map iframe').getAttribute('src'); ok(src.includes('output=embed')&&src.includes('La%20Sucipto'),`${n}: iframe peta`)
+ ok(await p.locator('.ccard').count()===3,`${n}: 3 kartu`)
+ ok(await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)<=0,`${n}: tanpa overflow`)
+ const small=await p.locator('.ccard__link, .ccard__tools .line__remove').evaluateAll(a=>a.filter(x=>x.getBoundingClientRect().height<44-1).length); ok(small===0,`${n}: area tekan >=44px`)
+ await p.locator('.ccard').first().getByRole('button',{name:'SALIN'}).click(); await p.waitForTimeout(300)
+ ok((await p.evaluate(()=>navigator.clipboard.readText()))==='grenadinesyahira10@gmail.com',`${n}: salin email`)
+ await p.locator('#about').scrollIntoViewIfNeeded(); await p.waitForTimeout(400)
+ await p.locator('.contact').scrollIntoViewIfNeeded(); await p.screenshot({path:`shots/${n}-about.png`})
+ ok(errs.length===0,`${n}: 0 error konsol ${errs.join('|')}`)
+ await ctx.close()}
+console.log('FAILS',fails);await br.close()})()

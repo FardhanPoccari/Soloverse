@@ -1,0 +1,33 @@
+{
+  "name": "soleverse",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "node scripts/check-assets.mjs",
+    "build": "vite build",
+    "postbuild": "node scripts/seo-postbuild.mjs",
+    "preview": "vite preview",
+    "manifest": "node scripts/asset-manifest.mjs",
+    "check:assets": "node scripts/check-assets.mjs",
+    "check:images": "node scripts/check-image-quality.mjs"
+  },
+  "dependencies": {
+    "@gsap/react": "2.1.2",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "gsap": "3.15.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-router": "7.18.7",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "5.1.4",
+    "vite": "7.3.8"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

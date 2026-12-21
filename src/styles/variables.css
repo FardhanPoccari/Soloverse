@@ -1,0 +1,17 @@
+:root {
+  --bg: #101112;
+  --bg-secondary: #17191B;
+  --bg-card: #1C1F21;
+  --bg-hover: #25292B;
+  --text: #F2F2F0;
+  --text-secondary: #A5A7A5;
+  --accent: #A8D957;
+  --accent-hover: #B6E36B;
+  --accent-soft: #8FBF4A;
+  --border: #303436;
+  --border-strong: #45494A;
+  --danger: #C97B6B;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --space-section: clamp(4rem, 8vw, 8rem);
+}
